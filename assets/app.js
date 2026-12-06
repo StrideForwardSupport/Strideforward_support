@@ -27,6 +27,10 @@ if (enquiryForm) {
   if ([...select.options].some(option => option.value === service)) select.value = service;
   enquiryForm.addEventListener('submit', event => {
     event.preventDefault();
-    document.querySelector('#enquiry-status').textContent = 'This preview is not connected yet. Your enquiry has not been sent or saved.';
+    const data = new FormData(enquiryForm);
+    const subject = `Website enquiry: ${select.options[select.selectedIndex].text}`;
+    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${select.options[select.selectedIndex].text}\n\n${data.get('message') || ''}`;
+    window.location.href = `mailto:info@strideforward-support.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.querySelector('#enquiry-status').textContent = 'Your email app should open with a draft. Please send it to complete your enquiry. If nothing opens, email info@strideforward-support.co.uk directly.';
   });
 }
