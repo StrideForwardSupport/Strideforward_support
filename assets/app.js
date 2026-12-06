@@ -4,6 +4,7 @@ const navigation = document.querySelector('#main-nav');
 function closeMenu() {
   navigation?.classList.remove('open');
   menuButton?.setAttribute('aria-expanded', 'false');
+  closeDropdowns();
 }
 menuButton?.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
@@ -132,4 +133,15 @@ document.addEventListener('keydown', event => {
     const open = [...dropdownToggles].find(toggle => toggle.getAttribute('aria-expanded') === 'true');
     if (open) { closeDropdowns(); open.focus(); }
   }
+});
+
+// Close a submenu when keyboard focus moves out of its group.
+document.querySelectorAll('.nav-dropdown').forEach(group => {
+  group.addEventListener('focusout', event => {
+    if (event.relatedTarget && !group.contains(event.relatedTarget)) {
+      const toggle = group.querySelector('.nav-dropdown-toggle');
+      toggle.setAttribute('aria-expanded','false');
+      document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
+    }
+  });
 });
