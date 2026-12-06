@@ -22,7 +22,8 @@ document.addEventListener('click', (event) => {
 window.matchMedia('(min-width: 851px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
 const enquiryForm = document.querySelector('#enquiry-form');
 if (enquiryForm) {
-  const service = new URLSearchParams(window.location.search).get('service');
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  const service = ['mentoring', 'study-skills'].includes(requestedService) ? 'support' : requestedService;
   const select = document.querySelector('#service');
   if ([...select.options].some(option => option.value === service)) select.value = service;
   enquiryForm.addEventListener('submit', event => {
@@ -34,3 +35,40 @@ if (enquiryForm) {
     document.querySelector('#enquiry-status').textContent = 'Your email app should open with a draft. Please send it to complete your enquiry. If nothing opens, email info@strideforward-support.co.uk directly.';
   });
 }
+
+const applicationForm = document.querySelector('#application-form');
+function base64Bytes(bytes) {
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 8192) binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  return btoa(binary).match(/.{1,76}/g)?.join('\r\n') || '';
+}
+applicationForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = document.querySelector('#application-status');
+  const button = applicationForm.querySelector('button[type="submit"]');
+  const data = new FormData(applicationForm);
+  const files = [data.get('cv'), data.get('cover')];
+  if (files.some(file => !(file instanceof File) || !file.size || file.size > 5 * 1024 * 1024 || !/\.(pdf|docx?)$/i.test(file.name))) {
+    status.textContent = 'Please choose a PDF or Word document of up to 5 MB for both attachments.';
+    return;
+  }
+  button.disabled = true;
+  status.textContent = 'Preparing your application on this device…';
+  try {
+    const boundary = `StrideForward_${crypto.randomUUID()}`;
+    const text = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'Not provided'}\n\n${data.get('details')}`;
+    const parts = ['To: info@strideforward-support.co.uk', 'Subject: StrideForward team application', 'X-Unsent: 1', 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${boundary}"`, '', `--${boundary}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', base64Bytes(new TextEncoder().encode(text))];
+    for (const file of files) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      parts.push(`--${boundary}`, 'Content-Type: application/octet-stream', 'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${safeName}"`, '', base64Bytes(new Uint8Array(await file.arrayBuffer())));
+    }
+    parts.push(`--${boundary}--`, '');
+    const url = URL.createObjectURL(new Blob([parts.join('\r\n')], {type:'message/rfc822'}));
+    const download = document.createElement('a');
+    download.href = url; download.download = 'StrideForward-application.eml'; download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    status.textContent = 'Draft downloaded with your CV and cover letter. Nothing has been submitted. Open it in a compatible email app, review and send. Or email the same details and attachments directly to info@strideforward-support.co.uk.';
+  } catch (error) {
+    status.textContent = 'We could not prepare the draft. Please email your application, CV and cover letter directly to info@strideforward-support.co.uk.';
+  } finally { button.disabled = false; }
+});
