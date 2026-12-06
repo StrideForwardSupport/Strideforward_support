@@ -19,11 +19,17 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('click', (event) => {
   if (navigation && !navigation.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
 });
-window.matchMedia('(min-width: 851px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
+window.matchMedia('(min-width: 1051px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
 const enquiryForm = document.querySelector('#enquiry-form');
 if (enquiryForm) {
   const requestedService = new URLSearchParams(window.location.search).get('service');
-  const service = ['mentoring', 'study-skills'].includes(requestedService) ? 'support' : requestedService;
+  const service = requestedService;
+  if (['mentoring','study-skills'].includes(service)) {
+    const option = new Option(service === 'mentoring' ? 'Specialist Mentoring (SM-ASC)' : 'Study Skills Tutoring (ASC)', service);
+    document.querySelector('#service').add(option);
+  }
+  const selectedArea = new URLSearchParams(window.location.search).get('area');
+  if (selectedArea) document.querySelector('#enquiry-message').value = `Area: ${selectedArea.slice(0,120)}\n`; 
   const select = document.querySelector('#service');
   if ([...select.options].some(option => option.value === service)) select.value = service;
   enquiryForm.addEventListener('submit', event => {
@@ -72,3 +78,37 @@ applicationForm?.addEventListener('submit', async event => {
     status.textContent = 'We could not prepare the draft. Please email your application, CV and cover letter directly to info@strideforward-support.co.uk.';
   } finally { button.disabled = false; }
 });
+
+const availabilityForm = document.querySelector('#availability-form');
+if (availabilityForm) {
+  const role = document.querySelector('#availability-role');
+  const area = document.querySelector('#availability-area');
+  const result = document.querySelector('#availability-result');
+  const pageRole = location.pathname.endsWith('/mentoring.html') ? 'mentoring' : location.pathname.endsWith('/study-skills.html') ? 'study-skills' : '';
+  role.value = pageRole;
+  function showAvailability(focus = false) {
+    if (!role.value || !area.value) { result.hidden = true; return; }
+    const available = ['Bristol','Cardiff','Newport','Bath'].includes(area.value);
+    result.replaceChildren();
+    const heading = document.createElement('h3');
+    heading.textContent = `${role.selectedOptions[0].text} · ${area.value}`;
+    result.append(heading);
+    if (available) {
+      ['Remote support available','In-person support available'].forEach(text => {
+        const row = document.createElement('p'); row.className = 'availability-status';
+        const tick = document.createElement('span'); tick.textContent = '✓'; tick.setAttribute('aria-hidden','true');
+        row.append(tick, document.createTextNode(text)); result.append(row);
+      });
+    } else {
+      const text = document.createElement('p'); text.textContent = 'Please contact us to check remote and in-person availability in your area.'; result.append(text);
+    }
+    const note = document.createElement('p'); note.textContent = 'Please enquire to confirm a suitable practitioner and session time.'; result.append(note);
+    const link = document.createElement('a'); link.className = 'text-link'; link.textContent = 'Enquire about this support';
+    link.href = `contact.html?service=${encodeURIComponent(role.value)}&area=${encodeURIComponent(area.value)}`; result.append(link);
+    result.hidden = false;
+    if (focus) result.focus();
+  }
+  availabilityForm.addEventListener('submit', event => { event.preventDefault(); showAvailability(true); });
+  role.addEventListener('change', () => showAvailability());
+  area.addEventListener('change', () => showAvailability());
+}
