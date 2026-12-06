@@ -94,15 +94,12 @@ if (availabilityForm) {
     const heading = document.createElement('h3');
     heading.textContent = `${role.selectedOptions[0].text} · ${area.value}`;
     result.append(heading);
-    if (available) {
-      ['Remote support available','In-person support available'].forEach(text => {
-        const row = document.createElement('p'); row.className = 'availability-status';
-        const tick = document.createElement('span'); tick.textContent = '✓'; tick.setAttribute('aria-hidden','true');
-        row.append(tick, document.createTextNode(text)); result.append(row);
-      });
-    } else {
-      const text = document.createElement('p'); text.textContent = 'Please contact us to check remote and in-person availability in your area.'; result.append(text);
-    }
+    const modes = available ? ['Remote support available','In-person support available'] : ['Remote support available'];
+    modes.forEach(text => {
+      const row = document.createElement('p'); row.className = 'availability-status';
+      const tick = document.createElement('span'); tick.textContent = '✓'; tick.setAttribute('aria-hidden','true');
+      row.append(tick, document.createTextNode(text)); result.append(row);
+    });
     const note = document.createElement('p'); note.textContent = 'Please enquire to confirm a suitable practitioner and session time.'; result.append(note);
     const link = document.createElement('a'); link.className = 'text-link'; link.textContent = 'Enquire about this support';
     link.href = `contact.html?service=${encodeURIComponent(role.value)}&area=${encodeURIComponent(area.value)}`; result.append(link);
@@ -110,8 +107,9 @@ if (availabilityForm) {
     if (focus) result.focus();
   }
   availabilityForm.addEventListener('submit', event => { event.preventDefault(); showAvailability(true); });
-  role.addEventListener('change', () => showAvailability());
-  area.addEventListener('change', () => showAvailability());
+  function clearAvailability() { result.hidden = true; result.replaceChildren(); }
+  role.addEventListener('change', clearAvailability);
+  area.addEventListener('change', clearAvailability);
 }
 
 const dropdownToggles = document.querySelectorAll('.nav-dropdown-toggle');
