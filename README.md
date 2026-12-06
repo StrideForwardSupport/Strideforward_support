@@ -75,3 +75,6 @@ The availability checker uses business-supplied coverage, not a live booking sys
 
 ## Slogan and arranging support
 The homepage now uses “Small Steps, Bigger Strides” and “Student support that suits you”. Only the location line above the headline was removed; the other homepage location details remain, as requested. Student Support includes an original You/Us arranging-support section inspired by the supplied Amano screenshots, followed by changing-provider guidance. The latter makes funding-body confirmation and provider capacity checks clear. It does not claim automatic transfer or copy Amano's contact details or service times. Entitlement letters are requested through an agreed secure route, not the open enquiry form.
+
+## Service sub-headings
+Student Support and Private 1-1 Support now open click-controlled navigation submenus. Each includes Specialist Mentoring (SM-ASC) and Study Skills Tutoring (ASC), plus an overview link. The Student Support overview uses the full labels as headings. The private overview also includes both services alongside the existing coaching topics. Separate private service pages and enquiry selections make the payment route explicit. No funded eligibility is implied for private sessions.
