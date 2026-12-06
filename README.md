@@ -50,3 +50,8 @@ The local stock photograph is from Unsplash, image `photo-1523240795612-9a054b0d
 ## Content maintenance
 
 Change shared copy in the generator and styles/scripts in `assets/`, then rebuild and run checks. The policy pages describe this preview and planned practice; they are not a substitute for completing and adopting the business-specific provider pack. Cookie-free design in this preview does not mean a future analytics/contact integration can be added without revisiting privacy and consent.
+
+## December design revision
+Simplified navigation to Student Support (Specialist Mentoring / Study Skills Tutoring), Coaching, About us and Get in touch. Service enquiry links preselect the service. The enquiry form is currently a clearly labelled, browser-only preview: it does not send or save entries. A recipient or approved form endpoint and final privacy details are required before enabling delivery. The 24-hour response promise applies when enquiries open. The owner supplied the statement of 40 years' combined mentoring, learning & development and teaching experience; exact qualification titles remain to be provided.
+
+The current cover uses Pexels photo 3184398 (https://images.pexels.com/photos/3184398/pexels-photo-3184398.jpeg). It depicts stock subjects, not the StrideForward team or clients. YorLinc was reviewed for clear service organisation; its copy, brand assets and claims were not copied.
