@@ -58,3 +58,10 @@ The current cover uses Pexels photo 3184398 (https://images.pexels.com/photos/31
 
 ## Contact update
 Contact email: info@strideforward-support.co.uk. The current form prepares a mailto draft in the visitor's own email app; the visitor must send it. It does not submit online or store entries. Direct web delivery remains unconfigured. Team copy now lists owner-supplied bachelor's degrees in English, Law and History, master's degrees in Law and Education, and assessors on the team. No accreditation, registration or assessor specialism is implied.
+
+## Logo, DSA guide and recruitment revision
+The supplied horizontal logo is used unchanged in the header and footer. The cover is a real Pexels photograph by Keira Burton, photo 6147160 (https://www.pexels.com/photo/multiethnic-students-walking-near-entrance-with-books-and-backpacks-6147160/), showing stock subjects, not our staff or clients.
+
+Experience and qualifications are on About us. The homepage links to Student Support without listing the specialist roles. Student Support contains Specialist Mentoring (SM-ASC) and Study Skills Tutoring (ASC). The Applying for DSA page follows GOV.UK's Student Finance England steps and links separately to other UK funding bodies. The first-session offer is a future launch offer, separate from DSA billing and approved hours, with funding approval and provider eligibility made clear. No assessor incentive or guaranteed allocation is claimed. Final launch terms and capacity must be set before activating the offer.
+
+Join our team accepts name, email, optional phone, experience, CV and cover letter. It creates a local .eml draft with MIME attachments, maximum 5 MB per attachment. It does not upload or submit an application. Applicants must open the draft in a compatible email app and send it, or email the details/documents directly. A secure backend, recruitment privacy notice and retention arrangements are required before enabling direct web submissions. Do not send real applicant data through GitHub.
