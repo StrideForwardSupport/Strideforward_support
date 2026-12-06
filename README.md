@@ -1,0 +1,52 @@
+# StrideForward Support
+
+A responsive, accessible static website for the planned ASC/ADHD specialist mentoring, study skills, private coaching and short-course services of StrideForward Support Ltd. Particular emphasis on minority and underrepresented university students. This first version is a pre-launch website, with no claims of registration, accreditation or existing service capacity.
+
+Repository: https://github.com/StrideForwardSupport/Strideforward_support.git
+
+## Run locally
+
+Python 3 is the only build requirement; no package installation is needed.
+
+```sh
+python3 scripts/build.py
+python3 scripts/check.py
+python3 -m http.server 4173 --directory dist --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:4173. Rebuild and refresh after changes.
+
+## Structure
+
+- `scripts/build.py`: page content, shared header/footer, and static generation.
+- `assets/styles.css`: responsive styles, print styles and reduced-motion support.
+- `assets/app.js`: keyboard-accessible mobile menu, workshop filters and local support-route guide.
+- `site.config.json`: working business metadata; contact details are deliberately unset. Adding an email here alone does not activate a contact form.
+- `scripts/check.py`: generated link/asset/heading checks.
+- `.github/workflows/pages.yml`: checks pushes/PRs and permits manual publication from `main`.
+
+## GitHub Pages
+
+After the website source is pushed and reviewed on `main`, select **Settings → Pages → Build and deployment → GitHub Actions** in the repository. Run **Check and publish website** manually from the Actions tab on `main`. Checks on ordinary pushes do not deploy. The workflow builds the site and publishes `dist/`. Relative links support a GitHub Pages project URL without a custom domain.
+
+GitHub credentials must be configured in the user's environment before fetching or pushing. No credentials are stored in this project. If the remote already has commits, fetch and reconcile them before pushing; do not force-push this independent initial branch over existing history.
+
+## Pages and working interactions
+
+Home, specialist support, coaching/courses, institutions, about, resources, next-step guide, privacy, accessibility, feedback/complaints and safeguarding. Course filters, FAQ accordions, navigation and the next-step guide work locally. The downloadable preparation checklist is plain text. No personal enquiry data is collected or stored; the route guide processes only its displayed non-identifying choices within the current page.
+
+## Before public launch
+
+Confirm incorporation/name/trademark, DfE registration and approved roles, qualifications, insurance, actual delivery coverage and availability. Supply verified contact information, named leads, full privacy/controller/hosting details and adopted public policies. Confirm private course prices and terms. Review under-18 delivery arrangements. Configure an appropriate secure enquiry channel and test it before exposing a form. Update pre-launch wording and remove `noindex,nofollow` only when appropriate. Do not upload diagnostic information or student records through GitHub.
+
+The current content intentionally avoids invented testimonials, performance statistics, team profiles, accreditations and booking availability. It does not advertise specialist mental health or SpLD provision. Assistive technology training is not offered.
+
+## Design and asset notes
+
+Clear Links' public institutions page was reviewed for inspiration about audience routes and service clarity. This is an original design and copy; no Clear Links branding, photographs, testimonials or claims were reused.
+
+The local stock photograph is from Unsplash, image `photo-1523240795612-9a054b0db644`, downloaded from `https://images.unsplash.com/photo-1523240795612-9a054b0db644`. People pictured are illustrative stock subjects, not claimed staff or clients. Review the asset's licence and attribution needs before replacing or extending use. No external image, font, analytics or tracking request is made by the delivered pages.
+
+## Content maintenance
+
+Change shared copy in the generator and styles/scripts in `assets/`, then rebuild and run checks. The policy pages describe this preview and planned practice; they are not a substitute for completing and adopting the business-specific provider pack. Cookie-free design in this preview does not mean a future analytics/contact integration can be added without revisiting privacy and consent.
