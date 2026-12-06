@@ -11,7 +11,7 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(!expanded));
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true' && !document.querySelector('.nav-dropdown-toggle[aria-expanded="true"]')) {
     closeMenu();
     menuButton.focus();
   }
@@ -24,8 +24,9 @@ const enquiryForm = document.querySelector('#enquiry-form');
 if (enquiryForm) {
   const requestedService = new URLSearchParams(window.location.search).get('service');
   const service = requestedService;
-  if (['mentoring','study-skills'].includes(service)) {
-    const option = new Option(service === 'mentoring' ? 'Specialist Mentoring (SM-ASC)' : 'Study Skills Tutoring (ASC)', service);
+  if (['mentoring','study-skills','private-mentoring','private-study-skills'].includes(service)) {
+    const label = service.includes('mentoring') ? 'Specialist Mentoring (SM-ASC)' : 'Study Skills Tutoring (ASC)';
+    const option = new Option((service.startsWith('private-') ? 'Private: ' : '') + label, service);
     document.querySelector('#service').add(option);
   }
   const selectedArea = new URLSearchParams(window.location.search).get('area');
@@ -112,3 +113,25 @@ if (availabilityForm) {
   role.addEventListener('change', () => showAvailability());
   area.addEventListener('change', () => showAvailability());
 }
+
+const dropdownToggles = document.querySelectorAll('.nav-dropdown-toggle');
+function closeDropdowns(except) {
+  dropdownToggles.forEach(toggle => {
+    if (toggle === except) return;
+    toggle.setAttribute('aria-expanded','false');
+    document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
+  });
+}
+dropdownToggles.forEach(toggle => toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') !== 'true';
+  closeDropdowns(toggle);
+  toggle.setAttribute('aria-expanded',String(open));
+  document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
+}));
+document.addEventListener('click', event => { if (!event.target.closest('.nav-dropdown')) closeDropdowns(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const open = [...dropdownToggles].find(toggle => toggle.getAttribute('aria-expanded') === 'true');
+    if (open) { closeDropdowns(); open.focus(); }
+  }
+});
