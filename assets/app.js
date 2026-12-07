@@ -145,3 +145,16 @@ document.querySelectorAll('.nav-dropdown').forEach(group => {
     }
   });
 });
+
+// Keep the requested support visible without forwarding URL data to a third party.
+const enquiryContext = document.querySelector('#enquiry-context');
+if (enquiryContext) {
+ const params = new URLSearchParams(window.location.search);
+ const labels = {'mentoring':'Specialist Mentoring (SM-ASC)','study-skills':'Study Skills Tutoring (ASC)','private-mentoring':'Private Specialist Mentoring (SM-ASC)','private-study-skills':'Private Study Skills Tutoring (ASC)','coaching':'One-to-one coaching','interviews':'Interview preparation','confidence':'Confidence & presentations','study-habits':'Study habits','institution':'University / needs assessor enquiry','dsa':'Help applying for DSA','support':'Student Support'};
+ const service = labels[params.get('service')];
+ const area = params.get('area')?.slice(0,120);
+ if (service || area) {
+  enquiryContext.textContent = `Your selection: ${[service,area].filter(Boolean).join(' — ')}. Please include this in the form below.`;
+  enquiryContext.hidden = false;
+ }
+}
