@@ -85,3 +85,18 @@ Confirmed by the owner: mentoring and study skills sessions last one hour, cost 
 The homepage now routes funded students directly to arranging support. Accessibility improvements include keyboard focus on skip-to-main, current-page semantics, submenu focus-out handling and submenu reset when closing the mobile menu. Static checks passed for unique IDs, form labels, ARIA references and main landmarks on 18 pages; core text/button colour pairs exceed 4.5:1. Browser keyboard checks passed for skip-to-main and submenu exit. This is not an independent WCAG audit or testing by screen-reader users.
 
 Team profiles and original photography remain pending owner-supplied material. A one-off reminder was created for Monday 7 December 2026 at 14:00 Europe/London. Tally Free was approved for two embedded forms. The enquiry form has been drafted in the guest editor; saving and connecting it is waiting for the owner to complete the business account step. It supports free file uploads up to 10 MB and business notifications; provider branding and manual submission deletion remain on the free tier. Business-owned account access, form IDs, recipient verification and privacy details are still required. Current email-draft forms remain active until a real delivery service is verified. Do not publish a success message or remove the fallback before both submissions and recipient delivery have been tested.
+
+
+### Tally setup — 7 December 2026
+
+Business workspace: StrideForward Support. Enquiry form J16ODr and recruitment form Vp0zMj are saved. Self email notifications are enabled to info@strideforward-support.co.uk on both forms. Both forms are closed pending the controller's full legal name, updated privacy notice and final validation/delivery tests; the website has not been connected. Recruitment has separate CV and cover-letter uploads, PDF/DOC/DOCX, one file each, 5 MB limit. User approved six-month retention for closed enquiries and unsuccessful applications. Free-plan deletion needs a manual process; no automatic deletion has been configured. The company is unregistered and the working name may change. Do not identify an unregistered company as the controller. Required dropdown/upload validation still needs a functional check; HTML required attributes alone do not establish Tally custom validation. No test submissions or emails have been sent.
+
+
+### Tally opened for owner testing — 7 December 2026
+
+At the user's explicit request, both Tally forms were reopened and verified rendering their live fields. Notification settings remain enabled. They are not embedded or linked into the website yet; `forms.enabled` remains false for website integration. The controller identity and privacy notice are still unfinished. No submissions, email delivery or attachment upload tests have been performed. Six-month retention is a manual policy, not an automated Tally setting.
+
+
+### Website form connection — 7 December 2026
+
+At the user's request, contact.html embeds enquiry form J16ODr and careers.html embeds recruitment form Vp0zMj. Both include titled iframes, direct-form and email fallbacks. Service/area URL context is shown on our page without automatically forwarding it to Tally. The privacy page now describes actual Tally collection, notification and manual six-month deletion; it explicitly notes the unresolved individual controller identity. Existing preview/noindex/booking-closed status remains. Static checks and JavaScript syntax pass. Browser checks verify embedded fields render; no actual test submissions or notification-delivery confirmation have been performed.
