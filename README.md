@@ -110,3 +110,8 @@ Refreshed the home and About pages with split photo/text layouts, stronger navy 
 ### Sentio-inspired quality rebuild — 8 December 2026
 
 Studied the supplied Sentio DSA page visually and rebuilt the visual system around a light framed canvas, locally hosted Manrope, asymmetric real-photo compositions, original line illustrations and pastel information panels. No Sentio photos, illustrations, claims, statistics or testimonials were copied. Main home, Student Support and Applying for DSA layouts were rebuilt; service menus, private body doubling, questionnaire distribution and Tally delivery are preserved. Uses existing real Pexels photographs 6147160 and 6146960 by Keira Burton. Manrope is distributed under the SIL Open Font License; assets/manrope-license.txt contains the licence. No external font requests are made.
+
+
+### Internal preference summaries
+
+Student-facing pages describe a person-reviewed support-preference summary. Internal labels and calculation rules must stay in the business Tally account and local staff material, not public website files or this repository. Student confirmations and respondent emails must not display internal results. The questionnaire includes an additional optional quiet co-working question (16 questions total). Human review remains required; incomplete or mixed evidence must not force a categorical match.
