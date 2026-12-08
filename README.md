@@ -100,3 +100,8 @@ At the user's explicit request, both Tally forms were reopened and verified rend
 ### Website form connection — 7 December 2026
 
 At the user's request, contact.html embeds enquiry form J16ODr and careers.html embeds recruitment form Vp0zMj. Both include titled iframes, direct-form and email fallbacks. Service/area URL context is shown on our page without automatically forwarding it to Tally. The privacy page now describes actual Tally collection, notification and manual six-month deletion; it explicitly notes the unresolved individual controller identity. Existing preview/noindex/booking-closed status remains. Static checks and JavaScript syntax pass. Browser checks verify embedded fields render; no actual test submissions or notification-delivery confirmation have been performed.
+
+
+### Design, body doubling and matching — 8 December 2026
+
+Refreshed the home and About pages with split photo/text layouts, stronger navy sections, rounded shapes and clearer routes, inspired by the supplied screenshots without copying their content or assets. Retained supplied logo, real campus photo, slogan and click-open service menus. Private body doubling has its own page and submenu entry; pricing remains by enquiry pending confirmation. Matching form YjQxgv is supplied after the initial enquiry, not linked in public navigation. Only email is required; preferences are optional and reviewed by a person, with no diagnostic scores or fixed learning-style categories. A team member sends the form link manually; no automated after-enquiry messaging has been configured. Website privacy wording includes the new purpose.
