@@ -105,3 +105,8 @@ At the user's request, contact.html embeds enquiry form J16ODr and careers.html 
 ### Design, body doubling and matching — 8 December 2026
 
 Refreshed the home and About pages with split photo/text layouts, stronger navy sections, rounded shapes and clearer routes, inspired by the supplied screenshots without copying their content or assets. Retained supplied logo, real campus photo, slogan and click-open service menus. Private body doubling has its own page and submenu entry; pricing remains by enquiry pending confirmation. Matching form YjQxgv is supplied after the initial enquiry, not linked in public navigation. Only email is required; preferences are optional and reviewed by a person, with no diagnostic scores or fixed learning-style categories. A team member sends the form link manually; no automated after-enquiry messaging has been configured. Website privacy wording includes the new purpose.
+
+
+### Sentio-inspired quality rebuild — 8 December 2026
+
+Studied the supplied Sentio DSA page visually and rebuilt the visual system around a light framed canvas, locally hosted Manrope, asymmetric real-photo compositions, original line illustrations and pastel information panels. No Sentio photos, illustrations, claims, statistics or testimonials were copied. Main home, Student Support and Applying for DSA layouts were rebuilt; service menus, private body doubling, questionnaire distribution and Tally delivery are preserved. Uses existing real Pexels photographs 6147160 and 6146960 by Keira Burton. Manrope is distributed under the SIL Open Font License; assets/manrope-license.txt contains the licence. No external font requests are made.
